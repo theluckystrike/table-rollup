@@ -83,8 +83,6 @@ To install by hand, copy `main.js`, `manifest.json` and `styles.css` from the la
 
 Table Rollup uses the first table under that heading in each note, including tables in sub-sections. Leave "Under heading" empty to use the first table of each note. Tables in code blocks and in the front matter are ignored. Tables inside callouts and quotes are read.
 
-The cells can hold links, tags, inline code, bold and italic text. Empty cells stay empty. Cell spans from HTML or table merge plugins are not interpreted. A pipe inside inline code, inside a wikilink alias or written as `\|` stays in its cell.
-
 ## Pro
 
 The free version merges the tables under one heading from up to 50 notes that have rows, with column sort, the find box, the Source column, embeds and live update. When more notes have rows, the table says how many it left out.
@@ -122,13 +120,16 @@ The settings tab has the Pro section (sign in, status and Refresh), "Live update
 
 No. It only reads notes. Export creates a new file.
 
-### How is this different from Dataview?
+## NoteMods Pro
 
-Dataview reads properties and inline fields, not Markdown tables.
+One sponsorship unlocks Pro in this plugin and across the full NoteMods collection. Lock in the $15 lifetime tier on [GitHub Sponsors](https://github.com/sponsors/theluckystrike) before December 31, when the lifetime price moves from $15 to $29.
 
-### How is this different from SQLSeal and Block View?
+| Plan | Price | Included |
+| --- | --- | --- |
+| Free | $0 | Core features with no account required |
+| NoteMods Pro | $5 monthly or $15 lifetime through Dec 31 ($29 after) | All Pro features in this plugin and every NoteMods plugin |
 
-SQLSeal reads a Markdown table, but you write one query line for each file and edit it when a new note joins. Block View lists matching blocks from many notes, but it shows each table on its own, without merged columns, column sort or totals.
+Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
 
 ## Payment, account and network
 
