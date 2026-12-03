@@ -63,6 +63,9 @@ export default class TableRollupPlugin extends Plugin {
 
 	onunload(): void {
 		resetPro();
+		this.pro = null;
+		this.settingTab = null;
+		this.views.clear();
 		this.cache.clear();
 	}
 
@@ -141,7 +144,8 @@ export default class TableRollupPlugin extends Plugin {
 		const r = view?.last;
 		if (!view || !r) return null;
 		const stamp = timeStamp(new Date());
-		const title = `${(view.config.name || 'Table rollup').replace(/[\\/:*?"<>|#^[\]]/g, ' ').trim()} ${stamp}`;
+		const cleanName = (view.config.name || '').replace(/[\\/:*?"<>|#^[\]]/g, ' ').replace(/\s+/g, ' ').trim() || 'Table rollup';
+		const title = `${cleanName} ${stamp}`;
 		const ext = kind === 'markdown' ? 'md' : 'csv';
 		const body = kind === 'markdown' ? `# ${title}\n\n${r.rows.length} rows from ${r.sources} notes.\n\n${toMarkdown(r, view.lastShowSource)}` : toCsv(r, view.lastShowSource);
 		const folder = this.app.fileManager.getNewFileParent('');

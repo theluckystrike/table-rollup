@@ -5,7 +5,7 @@ Table Rollup merges the Markdown tables from many notes into one table. Your dat
 Table Rollup is a view for the core Bases plugin. The base selects the notes, and Table Rollup draws one merged table from their tables.
 <img src="https://raw.githubusercontent.com/theluckystrike/table-rollup/HEAD/docs/table-rollup.gif" alt="A base of 20 meeting notes shown as one merged table, sorted by hours, then grouped by owner with subtotals" width="720">
 
-Free: tables from up to 50 notes, sorting, search, embeds, live updates. Pro: summaries, subtotals, filters, exports, task rollups. $29 once or $9 a month: [Sponsor](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=table-rollup) or [$29 once offer](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&metadata_source=table-rollup).
+Free includes tables from up to 50 notes, sorting, search, embeds, and live updates. Pro adds summaries, subtotals, filters, exports, and task rollups for $29 once or $9 a month through [GitHub Sponsors ($29 once)](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=table-rollup) or [GitHub Sponsors ($9 a month)](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=table-rollup).
 
 ## Quick start
 
@@ -87,7 +87,7 @@ Table Rollup uses the first table under that heading in each note, including tab
 
 The free version merges the tables under one heading from up to 50 notes that have rows, with column sort, the find box, the Source column, embeds and live update. When more notes have rows, the table says how many it left out.
 
-Pro removes the 50-note limit and adds summary rows, group subtotals, row filters, export to Markdown or CSV, and the task list rollup. To get it:
+Pro removes the 50-note limit and adds summary rows, group subtotals, row filters, export to Markdown or CSV, and the task list rollup. Follow these steps to turn on Pro.
 
 1. Sponsor through [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=table-rollup).
 2. In settings, select "Sign in with GitHub" and enter the code at github.com/login/device.
@@ -122,14 +122,15 @@ No. It only reads notes. Export creates a new file.
 
 ## NoteMods Pro
 
-One sponsorship activates Pro in this plugin and across every NoteMods plugin. After 150 licenses sold, the $15 founding tier is closed. The current lifetime price is $29 once on [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565), before the next tier moves to $49 and then $79.
+One sponsorship activates Pro in this plugin and across every NoteMods plugin. Sponsor for $29 once on [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690565&frequency=one-time&metadata_source=table-rollup) or $9 a month on [GitHub Sponsors](https://github.com/sponsors/theluckystrike/sponsorships?tier_id=690564&frequency=recurring&metadata_source=table-rollup).
 
 | Plan | Price | Included |
 | --- | --- | --- |
 | Free | $0 | Core features with no account required |
-| NoteMods Pro | $29 once (next tier $49, then $79) | All Pro features in this plugin and every NoteMods plugin |
+| NoteMods Pro | $29 once or $9 a month | All Pro features in this plugin and every NoteMods plugin |
 
-Explore the [NoteMods starter vault](https://notemods.com/starter-vault/) or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
+Explore the [NoteMods starter vault](https://notemods.com/starter-vault/), browse [NoteMods tools](https://notemods.com/tools/), or use the [quick install guide](https://notemods.com/install-now/) to get set up in minutes.
+
 ## Payment, account and network
 
 The core features are free. Pro features need a GitHub Sponsors sponsorship of theluckystrike: $9 a month or more, or $29 once. A total payment of $29 meets the payment requirement for Pro without further payment. Sign-in and the checks below still apply. Your notes stay readable and editable with or without Pro.

@@ -199,7 +199,7 @@ function bodyStart(lines: string[]): number {
 
 /** Calls visit(line, index, headings) for each line outside front matter and fenced code. Heading lines update the stack. */
 function walk(markdown: string, visit: (line: Line, i: number, headings: string[], lines: string[]) => number | void): void {
-	const lines = markdown.split(/\r?\n/);
+	const lines = markdown.replace(/^\uFEFF/, '').split(/\r?\n/);
 	const stack: { level: number; text: string }[] = [];
 	let fence: { ch: string; n: number } | null = null;
 	for (let i = bodyStart(lines); i < lines.length; i++) {
@@ -320,7 +320,9 @@ function decimals(cell: string): number {
 
 /** Formats a number with at most `places` decimals and no trailing zeros. */
 export function formatNumber(n: number, places: number): string {
-	const p = Math.max(0, Math.min(MAX_DECIMALS, places));
+	if (!Number.isFinite(n)) return '';
+	const safePlaces = Number.isFinite(places) ? Math.trunc(places) : 0;
+	const p = Math.max(0, Math.min(MAX_DECIMALS, safePlaces));
 	const fixed = n.toFixed(p);
 	const out = p > 0 ? fixed.replace(/\.?0+$/, '') : fixed;
 	return out === '-0' ? '0' : out;
@@ -340,8 +342,8 @@ export function summarize(cells: string[], fn: SummaryFn): string | null {
 	// reduce, not Math.max(...list): a spread of 100,000 or more values overflows the call stack.
 	const places = filled.reduce((a, c) => Math.max(a, decimals(c)), 0);
 	const sum = values.reduce((a, b) => a + b, 0);
-	if (fn === 'sum') return formatNumber(sum, places);
-	if (fn === 'avg') return formatNumber(sum / values.length, places + 2);
+	if (fn === 'sum') return Number.isFinite(sum) ? formatNumber(sum, places) : null;
+	if (fn === 'avg') return Number.isFinite(sum) ? formatNumber(sum / values.length, places + 2) : null;
 	return formatNumber(values.reduce((a, b) => (fn === 'min' ? Math.min(a, b) : Math.max(a, b))), places);
 }
 
@@ -377,9 +379,11 @@ export function mapRows(table: { header: string[]; rows: string[][] }, columns: 
 	return table.rows.map((r) => ({ source, cells: idx.map((k) => (k < 0 ? '' : (r[k] ?? ''))) }));
 }
 
-/** Basename of a vault path without the .md extension. */
+/** Basename of a vault path without the .md extension. Handles both POSIX and Windows separators. */
 export function noteName(path: string): string {
-	const base = path.slice(path.lastIndexOf('/') + 1);
+	if (!path) return '';
+	const sep = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
+	const base = path.slice(sep + 1);
 	return base.replace(/\.md$/i, '');
 }
 

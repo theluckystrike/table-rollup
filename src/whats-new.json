@@ -1,9 +1,9 @@
 {
 	"id": "table-rollup",
 	"name": "Table Rollup",
-	"version": "1.2.10",
+	"version": "1.2.11",
 	"changes": [
-		"The Pro notice of Table Rollup now says that one payment turns on Pro in every NoteMods plugin."
+		"Hardened table and task parsing for UTF-8 BOM notes, Windows backslash paths, non-finite summary values, and clean view teardown."
 	],
 	"tip": "Click a column header twice to sort the rows in the other direction.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Table Rollup is one of over 100 small plugins that I make. Thank you for trusting it with your tables.",

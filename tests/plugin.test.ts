@@ -85,3 +85,17 @@ describe('timeStamp', () => {
 		expect(timeStamp(new Date(2026, 11, 31, 23, 59))).toBe('2026-12-31 2359');
 	});
 });
+
+describe('lifecycle', () => {
+	it('clears state cleanly on onunload', () => {
+		const app = App.createConfigured__({ files: {} });
+		const plugin = new TableRollupPlugin(app as never, manifest as never);
+		const m = fakeManager(true);
+		bindPro(m as never);
+		plugin.pro = m as never;
+		plugin.onunload();
+		expect(plugin.pro).toBeNull();
+		expect(plugin.views.size).toBe(0);
+		expect(isPro()).toBe(false);
+	});
+});

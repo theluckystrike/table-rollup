@@ -59,8 +59,10 @@ export class RollupView extends BasesView implements HoverParent {
 	onunload(): void {
 		this.plugin.views.delete(this);
 		if (this.timer !== null) window.clearTimeout(this.timer);
+		this.timer = null;
 		if (this.findTimer !== null) window.clearTimeout(this.findTimer);
 		this.findTimer = null;
+		this.proHintLead = null;
 		this.token++;
 	}
 
