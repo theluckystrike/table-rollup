@@ -45,7 +45,16 @@ export class TableRollupSettingTab extends PluginSettingTab {
 				visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch',
 				render: (setting: Setting) => {
 					setting.settingEl.empty();
-					renderProValueCard(setting.settingEl, { pluginId: 'table-rollup', surface: 'settings', detail: PRO_UI.proSummary });
+					renderProValueCard(setting.settingEl, {
+						pluginId: 'table-rollup',
+						surface: 'settings',
+						detail: PRO_UI.proSummary,
+						proFeatures: [
+							'Remove the 50-note limit to merge tables across your whole vault',
+							'Add summary rows, group subtotals, and live row filters',
+							'Export merged tables to Markdown or CSV, plus roll up task lists',
+						],
+					});
 				},
 			},
 			...(this.plugin.pro ? sponsorsSettingItems(this.plugin.pro, PRO_UI) : []),

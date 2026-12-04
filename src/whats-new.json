@@ -1,7 +1,7 @@
 {
 	"id": "table-rollup",
 	"name": "Table Rollup",
-	"version": "1.2.11",
+	"version": "1.2.13",
 	"changes": [
 		"Hardened table and task parsing for UTF-8 BOM notes, Windows backslash paths, non-finite summary values, and clean view teardown."
 	],
