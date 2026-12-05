@@ -179,7 +179,11 @@ export class RollupView extends BasesView implements HoverParent {
 
 	private drawBar(el: HTMLElement, r: Rollup, opts: ReturnType<RollupView['options']>): void {
 		const bar = el.createDiv({ cls: 'table-rollup-bar' });
-		bar.createSpan({ cls: 'table-rollup-count', text: `${r.rows.length} ${r.rows.length === 1 ? 'row' : 'rows'} from ${r.sources} ${r.sources === 1 ? 'note' : 'notes'}` });
+		bar.createSpan({
+			cls: 'table-rollup-count',
+			text: `${r.rows.length} ${r.rows.length === 1 ? 'row' : 'rows'} from ${r.sources} ${r.sources === 1 ? 'note' : 'notes'}`,
+			attr: { 'aria-live': 'polite' },
+		});
 		const find = bar.createDiv({ cls: 'table-rollup-find' });
 		if ((opts.find ?? '').trim()) find.addClass('has-text');
 		const input = find.createEl('input', {
@@ -187,6 +191,14 @@ export class RollupView extends BasesView implements HoverParent {
 			type: 'text',
 			attr: { placeholder: 'Find rows...', 'aria-label': 'Find rows', value: opts.find ?? '', 'data-testid': 'table-rollup-find' },
 		});
+		const clearFind = () => {
+			if (this.findTimer !== null) window.clearTimeout(this.findTimer);
+			this.findTimer = null;
+			input.value = '';
+			find.classList.remove('has-text');
+			this.config.set(FIND_KEY, '');
+			this.schedule(0);
+		};
 		input.addEventListener('input', () => {
 			find.classList.toggle('has-text', input.value.trim() !== '');
 			if (this.findTimer !== null) window.clearTimeout(this.findTimer);
@@ -198,15 +210,19 @@ export class RollupView extends BasesView implements HoverParent {
 				this.schedule(0);
 			}, 200);
 		});
-		const clear = find.createEl('button', { cls: 'table-rollup-find-clear clickable-icon', attr: { 'aria-label': 'Clear find', 'data-testid': 'table-rollup-find-clear' } });
-		setIcon(clear, 'x');
-		clear.addEventListener('click', () => {
-			if (this.findTimer !== null) window.clearTimeout(this.findTimer);
-			this.findTimer = null;
-			input.value = '';
-			this.config.set(FIND_KEY, '');
-			this.schedule(0);
+		input.addEventListener('keydown', (evt) => {
+			if (evt.key === 'Escape' && input.value !== '') {
+				evt.preventDefault();
+				clearFind();
+			}
 		});
+		const clear = find.createEl('button', {
+			cls: 'table-rollup-find-clear clickable-icon',
+			type: 'button',
+			attr: { 'aria-label': 'Clear find', 'data-testid': 'table-rollup-find-clear' },
+		});
+		setIcon(clear, 'x');
+		clear.addEventListener('click', clearFind);
 		if (r.skippedSources > 0) {
 			bar.createSpan({
 				cls: 'table-rollup-limit',
@@ -241,11 +257,23 @@ export class RollupView extends BasesView implements HoverParent {
 		const aligns = opts.showSource ? [null, ...r.align] : r.align;
 		cols.forEach((name, i) => {
 			const active = opts.sort && opts.sort.column.toLowerCase() === name.toLowerCase() ? opts.sort.dir : null;
-			const th = tr.createEl('th', { attr: { 'aria-sort': active === 'asc' ? 'ascending' : active === 'desc' ? 'descending' : 'none', title: 'Sort by this column' } });
+			const th = tr.createEl('th', {
+				attr: {
+					tabindex: '0',
+					'aria-sort': active === 'asc' ? 'ascending' : active === 'desc' ? 'descending' : 'none',
+					title: 'Sort by this column',
+				},
+			});
 			if (aligns[i]) th.addClass(`table-rollup-${aligns[i]}`);
 			th.createSpan({ text: name });
 			if (active) setIcon(th.createSpan({ cls: 'table-rollup-sort' }), active === 'asc' ? 'arrow-up' : 'arrow-down');
 			th.addEventListener('click', () => this.cycleSort(name, active));
+			th.addEventListener('keydown', (evt) => {
+				if (evt.key === 'Enter' || evt.key === ' ') {
+					evt.preventDefault();
+					this.cycleSort(name, active);
+				}
+			});
 		});
 	}
 

@@ -1,9 +1,9 @@
 {
 	"id": "table-rollup",
 	"name": "Table Rollup",
-	"version": "1.2.13",
+	"version": "1.2.14",
 	"changes": [
-		"Hardened table and task parsing for UTF-8 BOM notes, Windows backslash paths, non-finite summary values, and clean view teardown."
+		"Added keyboard sorting on table headers with Enter or Space, Escape to clear the find input, and live row count announcements for screen readers."
 	],
 	"tip": "Click a column header twice to sort the rows in the other direction.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Table Rollup is one of over 100 small plugins that I make. Thank you for trusting it with your tables.",

@@ -53,6 +53,40 @@ describe('find box in the view', () => {
 		vi.advanceTimersByTime(500);
 		expect(set).not.toHaveBeenCalled();
 	});
+
+	it('clears the find input on Escape and cancels pending debounce', () => {
+		vi.useFakeTimers();
+		const { view, el, draw } = makeView();
+		draw('bud');
+		const set = vi.spyOn(view.config, 'set');
+		const input = el.querySelector<HTMLInputElement>('.table-rollup-find-input')!;
+		input.value = 'budget';
+		input.dispatchEvent(new Event('input', { bubbles: true }));
+		const evt = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+		input.dispatchEvent(evt);
+		expect(evt.defaultPrevented).toBe(true);
+		expect(input.value).toBe('');
+		expect(set).toHaveBeenCalledWith('rollupFind', '');
+		expect(el.querySelector('.table-rollup-count')?.getAttribute('aria-live')).toBe('polite');
+	});
+});
+
+describe('keyboard column sorting', () => {
+	it('cycles sort when pressing Enter or Space on a focused column header', () => {
+		const { view, el, draw } = makeView();
+		draw('');
+		const set = vi.spyOn(view.config, 'set');
+		const th = el.querySelector<HTMLTableCellElement>('thead th:nth-child(2)')!;
+		expect(th.getAttribute('tabindex')).toBe('0');
+		const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+		th.dispatchEvent(enter);
+		expect(enter.defaultPrevented).toBe(true);
+		expect(set).toHaveBeenCalledWith('rollupSort', { column: 'Item', dir: 'asc' });
+
+		const space = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
+		th.dispatchEvent(space);
+		expect(space.defaultPrevented).toBe(true);
+	});
 });
 
 describe('links in cells', () => {
