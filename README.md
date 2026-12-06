@@ -7,15 +7,17 @@ Table Rollup is a view for the core Bases plugin. The base selects the notes, an
 
 Free includes tables from up to 50 notes, sorting, search, embeds, and live updates. Pro adds summaries, subtotals, filters, exports, and task rollups for $29 lifetime (one-time) or $9/mo monthly (cancel anytime) through [GitHub Sponsors ($29 lifetime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690565&frequency=one-time&metadata_source=table-rollup) or [GitHub Sponsors ($9/mo monthly)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring&metadata_source=table-rollup).
 
-## Quick start
+## 30-second workflow quickstart
+
+1. Enable Bases and Table Rollup in Obsidian Settings, then open a `.base` file that selects notes containing Markdown tables.
+2. Open the view menu in the base toolbar, add a view of type Table rollup, and optionally set Under heading to pull tables from a specific section.
+3. Click any column header to sort, type in the Find rows box to narrow results, or embed `![[Your base.base#View name]]` inside a review note.
 
 ```markdown
 | Task | Owner | Hours |
 | --- | --- | --- |
 | Draft the plan | Ana | 2 |
 ```
-
-Create a base, or open one. Select the view menu in the base toolbar and add a view of the type "Table rollup". Leave "Under heading" empty to use the first table of each note. A Source column links to each note.
 
 ## Features
 
@@ -155,12 +157,6 @@ Report bugs and feature requests in this repository's GitHub issues. Add your Ob
 
 Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Chat](https://t.me/+k2MM-BIc7SQ5OWM0) on Telegram. It has a topic for these plugins. You can also open an issue here.
 
-## Thirty-second quickstart
-
-1. Open Obsidian Settings, select Community plugins, and enable Table Rollup.
-2. Open the Table Rollup settings tab to review default vault options.
-3. Run the main command from the Obsidian command palette to test it on any note.
-
 ## Free and Pro comparison
 
 | Feature | Free | NoteMods Pro ($29 once or $9 monthly) |
@@ -174,3 +170,7 @@ Questions, bugs or plugin ideas? Talk to me and other Obsidian users in [Zovo Ch
 - [Sponsor $9/mo monthly (cancel anytime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring)
 - [Try 60 free Obsidian browser tools](https://notemods.com/tools/)
 - [Download 35 Obsidian Starter Vaults](https://notemods.com/starter-vault/)
+
+## Need a custom Obsidian plugin for work
+
+If your team needs a workflow beyond off-the-shelf plugins, [NoteMods Custom](https://notemods.com/custom/) builds private Obsidian plugins with fixed scopes ($199 tweak, $999 sprint, or $9,999 same-day dedicated build). If you only want Pro features across every NoteMods plugin, [NoteMods Pro](https://notemods.com/pro/) covers the full catalog for $9/mo monthly or $29 lifetime.
