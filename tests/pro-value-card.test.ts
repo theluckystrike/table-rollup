@@ -3,11 +3,14 @@ import { Setting } from 'obsidian';
 import { App } from 'obsidian-test-mocks/obsidian';
 import {
 	PRO_BRAT_CTA_TEXT,
+	PRO_MONTHLY_CHECKOUT_URL,
 	PRO_SPONSOR_CHECKOUT_URL,
 	PRO_VALUE_ACTIVATION_NOTE,
 	PRO_VALUE_COMPARE_CTA_TEXT,
 	PRO_VALUE_CTA_TEXT,
 	PRO_VALUE_HEADLINE,
+	PRO_VALUE_MONTHLY_CTA_TEXT,
+	proValueCardSettingItem,
 	renderProValueCard,
 } from '../src/license/github-obsidian';
 import TableRollupPlugin from '../src/main';
@@ -40,8 +43,20 @@ describe('ProValueCard in settings', () => {
 
 		const primaryLink = setting.settingEl.querySelector<HTMLAnchorElement>('a.pf-pro-value-card-cta-primary');
 		expect(primaryLink?.getAttribute('href')).toBe(PRO_SPONSOR_CHECKOUT_URL);
+		expect(primaryLink?.getAttribute('href')).toContain('tier_id=690565');
+		expect(primaryLink?.getAttribute('href')).toContain('frequency=one-time');
+		expect(primaryLink?.getAttribute('aria-label')).toContain('$29');
 		expect(primaryLink?.textContent).toBe(PRO_VALUE_CTA_TEXT);
 		expect(primaryLink?.textContent).toBe('Unlock lifetime Pro ($29 once)');
+
+		const monthlyLink = setting.settingEl.querySelector<HTMLAnchorElement>('a.pf-pro-value-card-cta-secondary');
+		expect(monthlyLink?.getAttribute('href')).toBe(PRO_MONTHLY_CHECKOUT_URL);
+		expect(monthlyLink?.getAttribute('href')).toContain('tier_id=690564');
+		expect(monthlyLink?.getAttribute('href')).toContain('frequency=recurring');
+		expect(monthlyLink?.getAttribute('aria-label')).toContain('$9');
+		expect(monthlyLink?.textContent).toBe(PRO_VALUE_MONTHLY_CTA_TEXT);
+		expect(monthlyLink?.textContent).toContain('$9/mo');
+		expect(monthlyLink?.textContent).toContain('cancel anytime');
 
 		const features = setting.settingEl.querySelectorAll('ul.pf-pro-value-card-features li');
 		expect(features).toHaveLength(3);
@@ -65,5 +80,19 @@ describe('ProValueCard in settings', () => {
 		const container = document.createElement('div');
 		renderProValueCard(container, { pluginId: 'table-rollup' });
 		expect(container.querySelector('ul.pf-pro-value-card-features')).toBeNull();
+	});
+
+	it('renders both $29 lifetime and $9/mo monthly CTAs with aria-labels in proValueCardSettingItem', () => {
+		const item = proValueCardSettingItem({ pluginId: 'table-rollup' });
+		const setting = new Setting(document.createElement('div'));
+		if (!('render' in item) || !item.render) throw new Error('Missing render');
+		item.render(setting, {} as never);
+
+		const primary = setting.controlEl.querySelector<HTMLAnchorElement>('a.pf-pro-value-card-cta-primary');
+		const secondary = setting.controlEl.querySelector<HTMLAnchorElement>('a.pf-pro-value-card-cta-secondary');
+		expect(primary?.getAttribute('href')).toContain('tier_id=690565');
+		expect(primary?.getAttribute('aria-label')).toBeTruthy();
+		expect(secondary?.getAttribute('href')).toContain('tier_id=690564');
+		expect(secondary?.getAttribute('aria-label')).toBeTruthy();
 	});
 });

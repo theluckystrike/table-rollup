@@ -1,9 +1,9 @@
 {
 	"id": "table-rollup",
 	"name": "Table Rollup",
-	"version": "1.2.15",
+	"version": "1.2.16",
 	"changes": [
-		"Added toolbar and status ARIA landmarks, keyboard activation for Pro option hints, and safe fallback when a note disappears mid-read."
+		"Added a clear $9/mo monthly (cancel anytime) GitHub Sponsors option alongside the $29 lifetime choice in settings."
 	],
 	"tip": "Click a column header twice to sort the rows in the other direction.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Table Rollup is one of over 100 small plugins that I make. Thank you for trusting it with your tables.",
