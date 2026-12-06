@@ -231,6 +231,15 @@ export class RollupView extends BasesView implements HoverParent {
 		});
 		setIcon(clear, 'x');
 		clear.addEventListener('click', clearFind);
+		if (opts.sort || opts.find?.trim()) {
+			const reset = bar.createEl('button', {
+				cls: 'table-rollup-reset',
+				type: 'button',
+				text: 'Reset',
+				attr: { 'aria-label': 'Clear sort and find', 'data-testid': 'table-rollup-reset' },
+			});
+			reset.addEventListener('click', () => this.clearSortAndFind());
+		}
 		if (r.skippedSources > 0) {
 			bar.createSpan({
 				cls: 'table-rollup-limit',
@@ -302,6 +311,29 @@ export class RollupView extends BasesView implements HoverParent {
 		const next = active === null ? { column, dir: 'asc' } : active === 'asc' ? { column, dir: 'desc' } : null;
 		this.config.set(SORT_KEY, next);
 		this.schedule(0);
+	}
+
+	/** True when this view has an active column sort or non-empty find text. */
+	hasSortOrFind(): boolean {
+		const opts = this.options();
+		return Boolean(opts.sort || opts.find?.trim());
+	}
+
+	/** Clears both the active column sort and the find filter, then redraws. Returns true if anything changed. */
+	clearSortAndFind(): boolean {
+		const hadState = this.hasSortOrFind();
+		if (this.findTimer !== null) window.clearTimeout(this.findTimer);
+		this.findTimer = null;
+		const input = this.containerEl.querySelector<HTMLInputElement>('.table-rollup-find-input');
+		if (input) {
+			input.value = '';
+			input.parentElement?.classList.remove('has-text');
+		}
+		if (!hadState) return false;
+		this.config.set(SORT_KEY, null);
+		this.config.set(FIND_KEY, '');
+		this.schedule(0);
+		return true;
 	}
 
 	private drawRow(body: HTMLElement, row: Row, r: Rollup, showSource: boolean): void {

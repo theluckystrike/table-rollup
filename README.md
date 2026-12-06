@@ -35,7 +35,7 @@ Click a column header to sort. Click again to reverse, and a third time to resto
 
 ### Find rows
 
-Type in the "Find rows" box above the table to keep only the rows whose cells or source note name hold that text. The match is case insensitive. The summary row and the group subtotals then add up only the rows that are left. Select X to show all rows.
+Type in the "Find rows" box above the table to keep only the rows whose cells or source note name hold that text. The match is case insensitive. The summary row and the group subtotals then add up only the rows that are left. Select X or press Escape to clear the find box, or select Reset (or run the "Clear sort and find in the active rollup" command) to clear both the active sort and search text at once.
 
 <img src="https://raw.githubusercontent.com/theluckystrike/table-rollup/HEAD/docs/find-rows.png" alt="The find box above the table with a narrow set of rows" width="720">
 

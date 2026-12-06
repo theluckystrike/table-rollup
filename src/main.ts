@@ -54,6 +54,19 @@ export default class TableRollupPlugin extends Plugin {
 		this.registerEvent(this.app.vault.on('rename', (_f, old) => this.cache.delete(old)));
 		this.addExportCommand('export-markdown', 'Export the merged table as a Markdown note', 'markdown');
 		this.addExportCommand('export-csv', 'Export the merged table as a CSV file', 'csv');
+		this.addCommand({
+			id: 'clear-sort-and-find',
+			name: 'Clear sort and find in the active rollup',
+			checkCallback: (checking) => {
+				const view = this.targetView();
+				if (!view || !view.hasSortOrFind()) return false;
+				if (!checking) {
+					view.clearSortAndFind();
+					new Notice('Cleared sort and find.');
+				}
+				return true;
+			},
+		});
 		this.app.workspace.onLayoutReady(() => {
 			void this.reopenStaleBases();
 			void pro.refresh();

@@ -148,3 +148,49 @@ describe('links in cells', () => {
 		expect(a?.getAttribute('href')).toBe('https://example.com/a');
 	});
 });
+
+describe('clear sort and find', () => {
+	it('hides the Reset button when neither sort nor find is active', () => {
+		const { view, el, draw } = makeView();
+		draw('');
+		expect(el.querySelector('.table-rollup-reset')).toBeNull();
+		expect(view.hasSortOrFind()).toBe(false);
+		const set = vi.spyOn(view.config, 'set');
+		expect(view.clearSortAndFind()).toBe(false);
+		expect(set).not.toHaveBeenCalled();
+	});
+
+	it('shows the Reset button when find or sort is active and clears both on click', () => {
+		vi.useFakeTimers();
+		const { view, el } = makeView();
+		vi.spyOn(view.config, 'get').mockImplementation((k: string) => {
+			if (k === 'rollupSort') return { column: 'Item', dir: 'asc' };
+			if (k === 'rollupFind') return 'bud';
+			return undefined;
+		});
+		const opts = view.options();
+		(view as never as { draw: (r: unknown, o: unknown) => void }).draw(rollup(notes, opts), opts);
+		expect(view.hasSortOrFind()).toBe(true);
+		const reset = el.querySelector<HTMLButtonElement>('[data-testid="table-rollup-reset"]');
+		expect(reset).not.toBeNull();
+		expect(reset?.getAttribute('aria-label')).toBe('Clear sort and find');
+
+		const set = vi.spyOn(view.config, 'set');
+		const input = el.querySelector<HTMLInputElement>('.table-rollup-find-input')!;
+		input.value = 'budget';
+		input.dispatchEvent(new Event('input', { bubbles: true }));
+		reset!.click();
+
+		expect(input.value).toBe('');
+		expect(set).toHaveBeenCalledWith('rollupSort', null);
+		expect(set).toHaveBeenCalledWith('rollupFind', '');
+		vi.advanceTimersByTime(500);
+		expect(set).toHaveBeenCalledTimes(2);
+	});
+
+	it('detects sort-only state in hasSortOrFind', () => {
+		const { view } = makeView();
+		vi.spyOn(view.config, 'get').mockImplementation((k: string) => (k === 'rollupSort' ? { column: 'Owner', dir: 'desc' } : undefined));
+		expect(view.hasSortOrFind()).toBe(true);
+	});
+});

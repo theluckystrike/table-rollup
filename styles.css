@@ -44,7 +44,8 @@
 	display: inline-flex;
 }
 
-.table-rollup-export {
+.table-rollup-export,
+.table-rollup-reset {
 	font-size: var(--font-ui-smaller);
 }
 
