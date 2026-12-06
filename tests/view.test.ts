@@ -78,6 +78,8 @@ describe('keyboard column sorting', () => {
 		const set = vi.spyOn(view.config, 'set');
 		const th = el.querySelector<HTMLTableCellElement>('thead th:nth-child(2)')!;
 		expect(th.getAttribute('tabindex')).toBe('0');
+		expect(th.getAttribute('scope')).toBe('col');
+		expect(th.getAttribute('aria-label')).toBe('Sort by Item');
 		const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
 		th.dispatchEvent(enter);
 		expect(enter.defaultPrevented).toBe(true);
@@ -86,6 +88,29 @@ describe('keyboard column sorting', () => {
 		const space = new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true });
 		th.dispatchEvent(space);
 		expect(space.defaultPrevented).toBe(true);
+	});
+
+	it('adds toolbar and live status ARIA attributes and keyboard-accessible Pro hint', () => {
+		const { view, el, draw } = makeView();
+		vi.spyOn(view.config, 'get').mockImplementation((k: string) => (k === 'summary' ? 'sum' : undefined));
+		draw('');
+		const bar = el.querySelector('.table-rollup-bar');
+		expect(bar?.getAttribute('role')).toBe('toolbar');
+		expect(bar?.getAttribute('aria-label')).toBe('Table rollup controls');
+		const count = el.querySelector('.table-rollup-count');
+		expect(count?.getAttribute('role')).toBe('status');
+		const hint = el.querySelector<HTMLElement>('.table-rollup-pro-hint');
+		expect(hint).not.toBeNull();
+		expect(hint?.getAttribute('role')).toBe('button');
+		expect(hint?.getAttribute('tabindex')).toBe('0');
+		const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+		hint!.dispatchEvent(enter);
+		expect(enter.defaultPrevented).toBe(true);
+
+		draw('no-match-zzz');
+		const empty = el.querySelector('.table-rollup-empty');
+		expect(empty?.getAttribute('role')).toBe('status');
+		expect(empty?.getAttribute('aria-live')).toBe('polite');
 	});
 });
 

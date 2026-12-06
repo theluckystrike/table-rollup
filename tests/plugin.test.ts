@@ -98,4 +98,13 @@ describe('lifecycle', () => {
 		expect(plugin.views.size).toBe(0);
 		expect(isPro()).toBe(false);
 	});
+
+	it('returns an empty source note when vault.cachedRead fails mid-render', async () => {
+		const app = App.createConfigured__({ files: { 'notes/gone.md': '| A |\n|---|\n| 1 |\n' } });
+		const plugin = new TableRollupPlugin(app as never, manifest as never);
+		const file = app.vault.getAbstractFileByPath('notes/gone.md')!;
+		vi.spyOn(app.vault, 'cachedRead').mockRejectedValueOnce(new Error('ENOENT'));
+		const result = await plugin.readNote(file as never, 'tables');
+		expect(result).toEqual({ path: 'notes/gone.md', markdown: '', tables: [] });
+	});
 });

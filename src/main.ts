@@ -129,7 +129,12 @@ export default class TableRollupPlugin extends Plugin {
 			if (mode === 'tables' && !hit.tables) hit.tables = findTables(hit.markdown);
 			return { path: file.path, markdown: hit.markdown, tables: mode === 'tables' ? (hit.tables ?? undefined) : undefined };
 		}
-		const markdown = await this.app.vault.cachedRead(file);
+		let markdown: string;
+		try {
+			markdown = await this.app.vault.cachedRead(file);
+		} catch {
+			return { path: file.path, markdown: '', tables: [] };
+		}
 		const tables = mode === 'tables' ? findTables(markdown) : null;
 		this.cache.set(file.path, { mtime: file.stat.mtime, size: file.stat.size, markdown, tables });
 		return { path: file.path, markdown, tables: tables ?? undefined };

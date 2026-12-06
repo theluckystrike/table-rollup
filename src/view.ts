@@ -151,12 +151,20 @@ export class RollupView extends BasesView implements HoverParent {
 			}
 		}
 		if (r.rows.length === 0 && opts.find?.trim()) {
-			el.createDiv({ cls: 'table-rollup-empty', text: `No rows hold "${opts.find.trim()}". Select the X button to show all rows.` });
+			el.createDiv({
+				cls: 'table-rollup-empty',
+				text: `No rows hold "${opts.find.trim()}". Select the X button to show all rows.`,
+				attr: { role: 'status', 'aria-live': 'polite' },
+			});
 			return;
 		}
 		if (r.rows.length === 0) {
 			const where = opts.heading ? `under the heading "${opts.heading}"` : 'in these notes';
-			el.createDiv({ cls: 'table-rollup-empty', text: `No rows. No note in this base has a ${opts.mode === 'tasks' ? 'task' : 'table row'} ${where}.` });
+			el.createDiv({
+				cls: 'table-rollup-empty',
+				text: `No rows. No note in this base has a ${opts.mode === 'tasks' ? 'task' : 'table row'} ${where}.`,
+				attr: { role: 'status', 'aria-live': 'polite' },
+			});
 			return;
 		}
 		const wrap = el.createDiv({ cls: 'table-rollup-scroll' });
@@ -178,11 +186,11 @@ export class RollupView extends BasesView implements HoverParent {
 	}
 
 	private drawBar(el: HTMLElement, r: Rollup, opts: ReturnType<RollupView['options']>): void {
-		const bar = el.createDiv({ cls: 'table-rollup-bar' });
+		const bar = el.createDiv({ cls: 'table-rollup-bar', attr: { role: 'toolbar', 'aria-label': 'Table rollup controls' } });
 		bar.createSpan({
 			cls: 'table-rollup-count',
 			text: `${r.rows.length} ${r.rows.length === 1 ? 'row' : 'rows'} from ${r.sources} ${r.sources === 1 ? 'note' : 'notes'}`,
-			attr: { 'aria-live': 'polite' },
+			attr: { role: 'status', 'aria-live': 'polite' },
 		});
 		const find = bar.createDiv({ cls: 'table-rollup-find' });
 		if ((opts.find ?? '').trim()) find.addClass('has-text');
@@ -244,8 +252,18 @@ export class RollupView extends BasesView implements HoverParent {
 		const names = setProOptions((k) => this.config.get(k));
 		if (names.length === 0) return;
 		const lead = ignoredProLead(names);
-		const hint = bar.createSpan({ cls: 'table-rollup-limit table-rollup-pro-hint', text: proText(lead), attr: { title: 'Show how to get pro' } });
+		const hint = bar.createSpan({
+			cls: 'table-rollup-limit table-rollup-pro-hint',
+			text: proText(lead),
+			attr: { role: 'button', tabindex: '0', title: 'Show how to get pro' },
+		});
 		hint.addEventListener('click', () => proNotice(lead));
+		hint.addEventListener('keydown', (evt) => {
+			if (evt.key === 'Enter' || evt.key === ' ') {
+				evt.preventDefault();
+				proNotice(lead);
+			}
+		});
 		if (this.proHintLead === lead) return;
 		this.proHintLead = lead;
 		proNotice(lead);
@@ -259,7 +277,9 @@ export class RollupView extends BasesView implements HoverParent {
 			const active = opts.sort && opts.sort.column.toLowerCase() === name.toLowerCase() ? opts.sort.dir : null;
 			const th = tr.createEl('th', {
 				attr: {
+					scope: 'col',
 					tabindex: '0',
+					'aria-label': `Sort by ${name}`,
 					'aria-sort': active === 'asc' ? 'ascending' : active === 'desc' ? 'descending' : 'none',
 					title: 'Sort by this column',
 				},
